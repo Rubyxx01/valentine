@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day! ❤️</title>
+    
+    <!-- Google Fonts for a romantic look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for standalone usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'love-pink': '#ff758c',
+                        'love-red': '#ff7eb3',
+                        'soft-cream': '#fff0f3',
+                        'deep-heart': '#d6336c'
+                    },
+                    fontFamily: {
+                        'script': ['"Dancing Script"', 'cursive'],
+                        'sans': ['"Quicksand"', 'sans-serif'],
+                    },
+                    animation: {
+                        'beat': 'beat 1.5s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        beat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for things Tailwind handles less intuitively */
+        body {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe6e9 100%);
+            overflow-x: hidden;
+        }
+
+        /* Polaroid Card Hover Effect */
+        .polaroid {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 10;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Floating Hearts Background Animation */
+        .bg-heart {
+            position: fixed;
+            color: rgba(255, 117, 140, 0.2);
+            animation: floatUp linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Tape effect for polaroids */
+        .tape {
+            background-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            transform: rotate(-45deg);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- Background Animation Container (Populated by JS) -->
+    <div id="hearts-container"></div>
+
+    <!-- Header Section -->
+    <header class="text-center mb-12 animate-fade-in-up">
+        <div class="inline-block relative">
+            <h1 class="text-6xl md:text-8xl font-script text-deep-heart drop-shadow-sm animate-beat">
+                Happy Valentine's Day
+            </h1>
+            <span class="absolute -top-6 -right-8 text-4xl animate-float">💘</span>
+        </div>
+        <p class="mt-4 text-xl md:text-2xl text-pink-400 font-medium">To my favorite person in the world</p>
+    </header>
+
+    <!-- Main Content: Photo Gallery Grid -->
+    <main class="w-full max-w-6xl space-y-16">
+        
+        <!-- Intro Text -->
+        <div class="text-center max-w-2xl mx-auto mb-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+            <p class="text-lg leading-relaxed text-gray-600 bg-white/60 p-6 rounded-2xl shadow-sm backdrop-blur-sm">
+                I wanted to make something special for you. Here are some of my favorite memories of us. 
+                Every picture reminds me of how lucky I am to have you.
+            </p>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 place-items-center">
+            
+            <!-- Slot 1 -->
+            <div class="polaroid bg-white p-3 pb-8 shadow-xl rotate-[-3deg] w-full max-w-xs animate-fade-in-up" style="animation-delay: 0.3s;">
+                <div class="relative">
+                    <!-- Tape decoration -->
+                    <div class="tape w-16 h-8 absolute -top-3 left-1/2 transform -translate-x-1/2 z-10"></div>
+                    <!-- REPLACE THIS SRC WITH YOUR IMAGE -->
+                    <img src="https://picsum.photos/seed/love1/400/500" alt="Cute memory" class="w-full h-64 object-cover rounded-sm filter sepia-[0.2] hover:sepia-0 transition-all duration-500">
+                </div>
+                <p class="text-center font-script text-2xl text-gray-500 mt-4">Our first adventure</p>
+            </div>
+
+            <!-- Slot 2 -->
+            <div class="polaroid bg-white p-3 pb-8 shadow-xl rotate-[2deg] w-full max-w-xs animate-fade-in-up" style="animation-delay: 0.5s;">
+                <div class="relative">
+                    <div class="tape w-16 h-8 absolute -top-3 left-1/2 transform -translate-x-1/2 z-10"></div>
+                    <!-- REPLACE THIS SRC WITH YOUR IMAGE -->
+                    <img src="https://picsum.photos/seed/love2/400/400" alt="Cute memory" class="w-full h-64 object-cover rounded-sm filter sepia-[0.2] hover:sepia-0 transition-all duration-500">
+                </div>
+                <p class="text-center font-script text-2xl text-gray-500 mt-4">That beautiful smile</p>
+            </div>
+
+            <!-- Slot 3 -->
+            <div class="polaroid bg-white p-3 pb-8 shadow-xl rotate-[-1deg] w-full max-w-xs animate-fade-in-up" style="animation-delay: 0.7s;">
+                <div class="relative">
+                    <div class="tape w-16 h-8 absolute -top-3 left-1/2 transform -translate-x-1/2 z-10"></div>
+                    <!-- REPLACE THIS SRC WITH YOUR IMAGE -->
+                    <img src="https://picsum.photos/seed/love3/400/500" alt="Cute memory" class="w-full h-64 object-cover rounded-sm filter sepia-[0.2] hover:sepia-0 transition-all duration-500">
+                </div>
+                <p class="text-center font-script text-2xl text-gray-500 mt-4">Silly moments</p>
+            </div>
+
+            <!-- Slot 4 -->
+            <div class="polaroid bg-white p-3 pb-8 shadow-xl rotate-[3deg] w-full max-w-xs animate-fade-in-up" style="animation-delay: 0.9s;">
+                <div class="relative">
+                    <div class="tape w-16 h-8 absolute -top-3 left-1/2 transform -translate-x-1/2 z-10"></div>
+                    <!-- REPLACE THIS SRC WITH YOUR IMAGE -->
+                    <img src="https://picsum.photos/seed/love4/400/400" alt="Cute memory" class="w-full h-64 object-cover rounded-sm filter sepia-[0.2] hover:sepia-0 transition-all duration-500">
+                </div>
+                <p class="text-center font-script text-2xl text-gray-500 mt-4">Date Night ❤️</p>
+            </div>
+
+            <!-- Slot 5 -->
+            <div class="polaroid bg-white p-3 pb-8 shadow-xl rotate-[-2deg] w-full max-w-xs animate-fade-in-up" style="animation-delay: 1.1s;">
+                <div class="relative">
+                    <div class="tape w-16 h-8 absolute -top-3 left-1/2 transform -translate-x-1/2 z-10"></div>
+                    <!-- REPLACE THIS SRC WITH YOUR IMAGE -->
+                    <img src="https://picsum.photos/seed/love5/400/500" alt="Cute memory" class="w-full h-64 object-cover rounded-sm filter sepia-[0.2] hover:sepia-0 transition-all duration-500">
+                </div>
+                <p class="text-center font-script text-2xl text-gray-500 mt-4">Just us</p>
+            </div>
+
+            <!-- Slot 6 -->
+            <div class="polaroid bg-white p-3 pb-8 shadow-xl rotate-[1deg] w-full max-w-xs animate-fade-in-up" style="animation-delay: 1.3s;">
+                <div class="relative">
+                    <div class="tape w-16 h-8 absolute -top-3 left-1/2 transform -translate-x-1/2 z-10"></div>
+                    <!-- REPLACE THIS SRC WITH YOUR IMAGE -->
+                    <img src="https://picsum.photos/seed/love6/400/400" alt="Cute memory" class="w-full h-64 object-cover rounded-sm filter sepia-[0.2] hover:sepia-0 transition-all duration-500">
+                </div>
+                <p class="text-center font-script text-2xl text-gray-500 mt-4">My best friend</p>
+            </div>
+
+        </div>
+
+        <!-- Interactive Section -->
+        <div class="text-center py-12 animate-fade-in-up" style="animation-delay: 1.5s;">
+            <p class="mb-6 text-gray-500 italic">I have one more thing to tell you...</p>
+            <button id="surpriseBtn" class="bg-gradient-to-r from-love-pink to-love-red text-white font-bold py-4 px-10 rounded-full shadow-lg transform transition hover:scale-110 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-pink-300">
+                Click Me! 💌
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-pink-300 font-script text-xl">
+        Made with all my love for you
+    </footer>
+
+    <!-- Hidden Modal for Surprise -->
+    <div id="modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 relative shadow-2xl transform scale-90 transition-transform duration-300 text-center">
+            
+            <!-- Close Button -->
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="text-5xl mb-4 animate-beat">🌹</div>
+            <h2 class="text-4xl font-script text-deep-heart mb-6">You mean the world to me</h2>
+            
+            <div class="bg-soft-cream p-6 rounded-xl mb-6 text-left">
+                <p class="text-gray-700 leading-relaxed">
+                    I just wanted to remind you how incredibly special you are. Every day with you is a gift, and I fall more in love with you with every passing moment.
+                    <br><br>
+                    Thank you for being you, for your laughter, your kindness, and your love. I can't wait for all the memories we have yet to make together.
+                    <br><br>
+                    <strong>Happy Valentine's Day, my love.</strong>
+                </p>
+            </div>
+
+            <button id="closeModalBtn" class="bg-deep-heart text-white py-2 px-6 rounded-full hover:bg-pink-600 transition w-full">
+                Close & Keep Blushing 💋
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Background Hearts Animation ---
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartSymbols = ['❤️', '💖', '💗', '💓', '🌸'];
+            
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Random positioning and sizing
+                const left = Math.random() * 100;
+                const size = Math.random() * 20 + 10;
+                const duration = Math.random() * 5 + 5; // 5s to 10s
+                
+                heart.style.left = `${left}vw`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+                
+                // Remove heart after animation ends to prevent DOM clutter
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+
+            // Create a new heart every 600ms
+            setInterval(createFloatingHeart, 600);
+
+
+            // --- 2. Modal Interaction Logic ---
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const modal = document.getElementById('modal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const closeModalX = document.getElementById('closeModal');
+            const modalContent = modal.querySelector('div');
+
+            function openModal() {
+                modal.classList.remove('hidden');
+                // Small timeout to allow display:block to apply before opacity transition
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-90');
+                    modalContent.classList.add('scale-100');
+                }, 10);
+                
+                // Trigger a burst of hearts
+                for(let i=0; i<10; i++) {
+                    setTimeout(createFloatingHeart, i * 100);
+                }
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0');
+                modalContent.classList.remove('scale-100');
+                modalContent.classList.add('scale-90');
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // Match transition duration
+            }
+
+            surpriseBtn.addEventListener('click', openModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            closeModalX.addEventListener('click', closeModal);
+            
+            // Close on clicking outside the modal content
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
